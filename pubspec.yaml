@@ -1,0 +1,26 @@
+name: fileshareapp
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker: 8.3.7
+  shared_preferences: 2.5.5
+
+# shared_preferences_android >=2.4 requires Kotlin 2.3 / AGP 8.13, while this
+# project is pinned to Kotlin 2.0.21 / AGP 8.6. 2.3.4 is API-compatible.
+dependency_overrides:
+  shared_preferences_android: 2.3.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
