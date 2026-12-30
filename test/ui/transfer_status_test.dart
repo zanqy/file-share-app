@@ -37,20 +37,26 @@ void main() {
       MaterialApp(
         theme: AppTheme.dark(),
         home: const Scaffold(
-          body: Column(
-            children: [
-              TransferStatusView(state: TransferState.completed),
-              TransferStatusView(
-                state: TransferState.failed,
-                message: 'koneksi putus',
-              ),
-            ],
+          body: TransferStatusView(state: TransferState.completed),
+        ),
+      ),
+    );
+
+    expect(find.text('Terkirim.'), findsOneWidget);
+    expect(find.text('Dikonfirmasi penerima'), findsOneWidget);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(),
+        home: const Scaffold(
+          body: TransferStatusView(
+            state: TransferState.failed,
+            message: 'koneksi putus',
           ),
         ),
       ),
     );
 
-    expect(find.text('Selesai'), findsOneWidget);
     expect(find.text('Gagal'), findsOneWidget);
     expect(find.text('koneksi putus'), findsOneWidget);
   });

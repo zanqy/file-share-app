@@ -22,16 +22,24 @@ void main() {
     expect(find.text('Normal'), findsOneWidget);
     expect(find.text('Kilat'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Kirim'), findsOneWidget);
-    expect(find.text('Pilih file'), findsOneWidget);
+    expect(find.text('Tambah file'), findsOneWidget);
   });
 
   testWidgets('adding a text item lists it before sending', (tester) async {
+    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.dark(),
         home: const HomeScreen(enableDiscovery: false),
       ),
     );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    await tester.tap(find.text('Tulis pesan'));
     await tester.pump();
 
     await tester.enterText(find.byType(TextField), 'halo dari sini');

@@ -174,7 +174,19 @@ class _InboxScreenState extends State<InboxScreen> {
                             margin: const EdgeInsets.only(bottom: AppSpacing.sm),
                             child: ListTile(
                               onTap: () => _openItem(item),
-                              leading: Icon(_iconFor(item)),
+                              leading: Container(
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  color: AppColors.surfaceHigh,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  _iconFor(item),
+                                  size: 19,
+                                  color: AppColors.primary,
+                                ),
+                              ),
                               title: Text(item.name),
                               subtitle: Text(_subtitleFor(item)),
                               trailing: IconButton(
